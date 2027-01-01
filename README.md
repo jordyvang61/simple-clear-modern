@@ -48,7 +48,7 @@ If the watch has no recent reading, you see dashes and a grey icon instead of an
 
 Older watches, and the Instinct 3 Solar and Instinct E, aren't supported.
 
-This version has run in Garmin's simulator on all 72 watch entries behind this list, with nothing cut off or overlapping. The Customize menu was checked on 10 of them. On a real watch, it has been tried on a Venu 3.
+Version 2.0.0 ran in Garmin's simulator on all 72 watch entries behind this list, with nothing cut off or overlapping, and its Customize menu was checked on 10 of them. Version 2.1.0 only adds choices for the dimmed screen. It builds for all 72, and those choices were checked in the simulator on a few round AMOLED watches. On a real watch, version 2.0.0 has been tried on a Venu 3.
 
 ## Get it
 
