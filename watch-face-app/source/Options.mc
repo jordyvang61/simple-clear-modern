@@ -2,12 +2,13 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.System;
 
-// Choices about the time, the date and the dimmed view. The first of each list is the original look.
+// Choices about the time, the date and the dimmed view. 0 is always the original look.
 module Options {
     enum Kind {
         TIME = 0,
         DATE = 1,
-        DIMMED = 2
+        DIMMED = 2,
+        LAYOUT = 3
     }
 
     enum TimeFormat {
@@ -23,14 +24,28 @@ module Options {
         YEAR_FIRST = 2
     }
 
+    // These numbers are saved on the watch, so new choices go at the end. ORDER sets how the menu lists them.
     enum DimmedView {
-        WITH_DATE = 0,
-        TIME_ONLY = 1
+        WITH_BOTH = 0,
+        TIME_ONLY = 1,
+        WITH_DATE = 2,
+        WITH_DAY = 3
     }
 
-    const KEYS as Array<String> = ["time", "date", "dimmed"] as Array<String>;
-    // How many choices each kind has.
-    const SIZES as Array<Number> = [4, 3, 2] as Array<Number>;
+    // Where the dimmed date and day sit.
+    enum DimmedLayout {
+        SAME_PLACE = 0,
+        CENTERED = 1
+    }
+
+    const KEYS as Array<String> = ["time", "date", "dimmed", "layout"] as Array<String>;
+    // The choices of each kind, in the order the menu lists them.
+    const ORDER as Array<Array<Number>> = [
+        [TWELVE, TWELVE_BARE, TWENTY_FOUR, WATCH],
+        [DAY_FIRST, MONTH_FIRST, YEAR_FIRST],
+        [WITH_BOTH, WITH_DATE, WITH_DAY, TIME_ONLY],
+        [SAME_PLACE, CENTERED]
+    ] as Array<Array<Number>>;
 
     var _chosen as Array<Number>?;
 
@@ -43,7 +58,7 @@ module Options {
             held = [] as Array<Number>;
             for (var i = 0; i < KEYS.size(); i++) {
                 var saved = Application.Storage.getValue(KEYS[i]);
-                held.add(saved instanceof Number && saved >= 0 && saved < SIZES[i] ? saved : 0);
+                held.add(saved instanceof Number && saved >= 0 && saved < ORDER[i].size() ? saved : 0);
             }
             _chosen = held;
         }

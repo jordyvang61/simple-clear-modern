@@ -94,8 +94,9 @@ class FaceView extends WatchUi.WatchFace {
 
         var clock = System.getClockTime();
         if (_asleep && _dims) {
-            // Always-on: only the time and date, dimmed. They start where the bright ones were, so nothing jumps,
-            // then drifts a few pixels a minute to spread wear on the display. Any further and the widest date touches the edge.
+            // Always-on: only the time, date and day, dimmed. They start where the bright ones were, so nothing jumps
+            // unless the person chose the centered layout, then drift a few pixels a minute to spread wear on the display.
+            // Any further and the widest date touches the edge.
             var k = (System.getTimer() - _sleptAt) / 60000;
             var dx = 9 * Math.sin(k * Math.PI / 10);
             var dy = 12 * Math.sin(k * Math.PI / 14);
@@ -105,7 +106,7 @@ class FaceView extends WatchUi.WatchFace {
                 _minute = clock.min;
             }
             drawTime(dc, clock, DIM, dx, dy);
-            if (Options.get(Options.DIMMED) == Options.WITH_DATE) {
+            if (Options.get(Options.DIMMED) != Options.TIME_ONLY) {
                 drawDay(dc, true, dx, dy);
             }
             return;
@@ -168,7 +169,7 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     // Date on the left, day in the middle, weather on the right.
-    // When dimmed, only the date and day are drawn, in the same places.
+    // When dimmed, only the date, the day or both are drawn, in the same places or centered as a group.
     private function drawDay(dc as Dc, dimmed as Boolean, dx as Decimal, dy as Decimal) as Void {
         var font = _day as Font;
         var today = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
@@ -184,8 +185,21 @@ class FaceView extends WatchUi.WatchFace {
         var y = line(DAY_Y - _near);
         if (dimmed) {
             y += round(dy * _scale);
-            x = label(dc, x + round(dx * _scale), y, icon, font, date, DIM) + gap;
-            label(dc, x, y, icon, font, weekday, DIM);
+            var shown = Options.get(Options.DIMMED);
+            var dateWide = dc.getTextWidthInPixels(date, font);
+            if (Options.get(Options.LAYOUT) == Options.CENTERED) {
+                var dayWide = dc.getTextWidthInPixels(weekday, font);
+                x = (dc.getWidth() - (shown == Options.WITH_DATE ? dateWide : shown == Options.WITH_DAY ? dayWide : dateWide + gap + dayWide)) / 2;
+            } else if (shown == Options.WITH_DAY) {
+                x += dateWide + gap;
+            }
+            x += round(dx * _scale);
+            if (shown != Options.WITH_DAY) {
+                x = label(dc, x, y, icon, font, date, DIM) + gap;
+            }
+            if (shown != Options.WITH_DATE) {
+                label(dc, x, y, icon, font, weekday, DIM);
+            }
             return;
         }
         x = label(dc, x, y, icon, font, date, Graphics.COLOR_WHITE) + gap;

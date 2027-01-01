@@ -6,18 +6,28 @@ import Toybox.WatchUi;
 const RESET_ID = 20;
 
 function optionName(kind as Number) as ResourceId {
-    var names = [Rez.Strings.TimeFormat, Rez.Strings.DateFormat, Rez.Strings.DimmedView] as Array<ResourceId>;
+    var names = [Rez.Strings.TimeFormat, Rez.Strings.DateFormat, Rez.Strings.DimmedView, Rez.Strings.DimmedLayout] as Array<ResourceId>;
     return names[kind];
 }
 
 function choiceName(kind as Number, choice as Number) as ResourceId {
-    var names = [Rez.Strings.DimmedWithDate, Rez.Strings.DimmedTimeOnly] as Array<ResourceId>;
+    var names = [Rez.Strings.DimmedBoth, Rez.Strings.DimmedTimeOnly, Rez.Strings.DimmedDate, Rez.Strings.DimmedDay] as Array<ResourceId>;
     if (kind == Options.TIME) {
         names = [Rez.Strings.TimeTwelve, Rez.Strings.TimeTwelveBare, Rez.Strings.TimeTwentyFour, Rez.Strings.TimeWatch] as Array<ResourceId>;
     } else if (kind == Options.DATE) {
         names = [Rez.Strings.DateDayFirst, Rez.Strings.DateMonthFirst, Rez.Strings.DateYearFirst] as Array<ResourceId>;
+    } else if (kind == Options.LAYOUT) {
+        names = [Rez.Strings.LayoutSame, Rez.Strings.LayoutCentered] as Array<ResourceId>;
     }
     return names[choice];
+}
+
+// The line under an option's name: its current choice. The layout has nothing to place when only the time shows.
+function optionNote(kind as Number) as ResourceId {
+    if (kind == Options.LAYOUT && Options.get(Options.DIMMED) == Options.TIME_ONLY) {
+        return Rez.Strings.LayoutUnused;
+    }
+    return choiceName(kind, Options.get(kind));
 }
 
 // Slots are counted from the left, because empty ones close up: with two fields in a row, the second sits on the right.
@@ -30,11 +40,11 @@ function slotMenu() as WatchUi.Menu2 {
         menu.addItem(new WatchUi.MenuItem(names[i], Slots.label(now[i]), i, null));
     }
     for (var kind = 0; kind < Options.KEYS.size(); kind++) {
-        if (kind == Options.DIMMED && !System.getDeviceSettings().requiresBurnInProtection) {
-            // Solar screens never dim, so this choice would do nothing there.
+        if (kind >= Options.DIMMED && !System.getDeviceSettings().requiresBurnInProtection) {
+            // Solar screens never dim, so these choices would do nothing there.
             continue;
         }
-        menu.addItem(new WatchUi.MenuItem(optionName(kind), choiceName(kind, Options.get(kind)), 10 + kind, null));
+        menu.addItem(new WatchUi.MenuItem(optionName(kind), optionNote(kind), 10 + kind, null));
     }
     menu.addItem(new WatchUi.MenuItem(Rez.Strings.Reset, Rez.Strings.ResetNote, RESET_ID, null));
     return menu;
@@ -53,7 +63,7 @@ function refresh(menu as WatchUi.Menu2) as Void {
         var place = menu.findItemById(10 + kind);
         var line = place < 0 ? null : menu.getItem(place);
         if (line != null) {
-            line.setSubLabel(choiceName(kind, Options.get(kind)));
+            line.setSubLabel(optionNote(kind));
         }
     }
 }
@@ -79,11 +89,12 @@ class SlotMenuDelegate extends WatchUi.Menu2InputDelegate {
         }
         if (slot >= 10) {
             var kind = slot - 10;
-            for (var choice = 0; choice < Options.SIZES[kind]; choice++) {
-                menu.addItem(new WatchUi.MenuItem(choiceName(kind, choice), null, choice, null));
+            var choices = Options.ORDER[kind];
+            for (var i = 0; i < choices.size(); i++) {
+                menu.addItem(new WatchUi.MenuItem(choiceName(kind, choices[i]), null, choices[i], null));
             }
-            menu.setFocus(Options.get(kind));
-            WatchUi.pushView(menu, new OptionMenuDelegate(item, kind), WatchUi.SLIDE_LEFT);
+            menu.setFocus(menu.findItemById(Options.get(kind)));
+            WatchUi.pushView(menu, new OptionMenuDelegate(_menu, kind), WatchUi.SLIDE_LEFT);
             return;
         }
         var slots = Slots.current();
@@ -138,19 +149,19 @@ class ResetMenuDelegate extends WatchUi.Menu2InputDelegate {
 }
 
 class OptionMenuDelegate extends WatchUi.Menu2InputDelegate {
-    private var _line as WatchUi.MenuItem;
+    private var _options as WatchUi.Menu2;
     private var _kind as Number;
 
-    function initialize(line as WatchUi.MenuItem, kind as Number) {
+    function initialize(options as WatchUi.Menu2, kind as Number) {
         Menu2InputDelegate.initialize();
-        _line = line;
+        _options = options;
         _kind = kind;
     }
 
     function onSelect(item as WatchUi.MenuItem) as Void {
-        var choice = item.getId() as Number;
-        Options.set(_kind, choice);
-        _line.setSubLabel(choiceName(_kind, choice));
+        Options.set(_kind, item.getId() as Number);
+        // The dimmed view also changes the layout's line.
+        refresh(_options);
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
 }

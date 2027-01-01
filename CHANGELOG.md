@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 (January 2027)
+
+- **Dimmed screen** can now show the date and day, just the date, just the day, or only the time.
+- New **Dimmed layout** choice: keep the date and day where they are when awake, or center them. The starting look hasn't changed.
+
 ## 2.0.0 (January 2027)
 
 - New name: Simple Clear Modern. It was called Clear Face.

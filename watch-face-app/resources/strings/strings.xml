@@ -31,8 +31,14 @@
   <string id="DateMonthFirst">Month/Day/Year</string>
   <string id="DateYearFirst">Year-Month-Day</string>
   <string id="DimmedView">Dimmed screen</string>
-  <string id="DimmedWithDate">Time and date</string>
+  <string id="DimmedBoth">Time, date, day</string>
+  <string id="DimmedDate">Time and date</string>
+  <string id="DimmedDay">Time and day</string>
   <string id="DimmedTimeOnly">Time only</string>
+  <string id="DimmedLayout">Dimmed layout</string>
+  <string id="LayoutSame">Same as awake</string>
+  <string id="LayoutCentered">Centered</string>
+  <string id="LayoutUnused">Only time is shown</string>
   <string id="Reset">Reset everything</string>
   <string id="ResetNote">Back to original</string>
   <string id="ResetAsk">Reset all?</string>

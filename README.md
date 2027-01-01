@@ -26,7 +26,7 @@ It started as a personal project. I liked how it turned out, so I made it more c
 - **Middle:** the time, as big as it fits.
 - **Bottom:** heart rate, steps, Body Battery and stress. You can change all of these.
 
-When an AMOLED screen dims, only the time, date and day stay, in the same places. Solar screens don't dim, so they keep the full face.
+When an AMOLED screen dims, only the time, date and day stay, in the same places. You can center them or show less. Solar screens don't dim, so they keep the full face.
 
 If the watch has no recent reading, you see dashes and a grey icon instead of an old number.
 
@@ -74,10 +74,11 @@ Open the watch face list as in step 4 above, go to Simple Clear Modern, and choo
 - **The fields below the time.** Up to three under the time and two in the bottom row.
 - **Time format.** 12-hour with or without AM/PM, 24-hour, or whatever the watch is set to.
 - **Date format.** Day, month or year first.
-- **Dimmed screen.** Time and date, or only the time.
+- **Dimmed screen.** The time with the date and day, with just one of them, or on its own.
+- **Dimmed layout.** Keep the date and day where they are when awake, or center whatever is showing.
 - **Reset everything.** Brings the original layout back.
 
-The 14 fields are heart rate, steps, Body Battery, stress, calories, intensity minutes, floors, distance, sleep score, recovery time, breathing rate, blood oxygen, rain chance, and sunrise/sunset. Fields your watch can't read are left out of the menu.
+The 14 fields are heart rate, steps, Body Battery, stress, calories, intensity minutes, floors, distance, sleep score, recovery time, breathing rate, blood oxygen, rain chance, and sunrise/sunset. Fields your watch can't read are left out of the menu, and so are the two dimmed choices on solar watches.
 
 Each row takes at most one field with a long number (steps, calories, intensity minutes, distance or sunrise/sunset), so the text always fits inside the edge.
 
