@@ -79,7 +79,7 @@ Open the watch face list as in step 4 above, go to Simple Clear Modern, and choo
 
 The 14 fields are heart rate, steps, Body Battery, stress, calories, intensity minutes, floors, distance, sleep score, recovery time, breathing rate, blood oxygen, rain chance, and sunrise/sunset. Fields your watch can't read are left out of the menu.
 
-Each row takes one field with a long number (steps, calories, intensity minutes, distance or sunrise/sunset), so the text always fits inside the edge.
+Each row takes at most one field with a long number (steps, calories, intensity minutes, distance or sunrise/sunset), so the text always fits inside the edge.
 
 ---
 
@@ -89,20 +89,31 @@ The face is written in [Monkey C](https://developer.garmin.com/connect-iq/monkey
 
 ### Build it
 
-The build and install scripts are for Windows.
+The build and install scripts are for Windows. Run every command below in PowerShell from the top folder of this repository.
 
-1. Install Java 11 or newer and Garmin's [SDK Manager](https://developer.garmin.com/connect-iq/sdk/). In the SDK Manager, download an SDK, set it as current, and download the watches you want to build for.
-2. Have a Connect IQ developer key. Any 4096-bit RSA key in `.der` format works for installing by cable. Keep it private and out of the repository.
-3. Build:
+1. **Get the code.** Clone this repository, or choose **Code > Download ZIP** and unpack it.
+2. **Install the tools.** You need Java 11 or newer and Garmin's [SDK Manager](https://developer.garmin.com/connect-iq/sdk/). In the SDK Manager, download an SDK, set it as current, and download the Venu 3, Venu 3S, Forerunner 265 and Forerunner 265S. The script builds for all four.
+3. **Make a developer key,** if you don't have one. Keep it private and out of the repository. With [OpenSSL](https://openssl-library.org/), which comes with Git for Windows in Git Bash, run:
 
-   ```powershell
-   watch-face-app\tools\build.ps1 -Key C:\path\to\developer_key.der
+   ```
+   openssl genrsa -out developer_key.pem 4096
+   openssl pkcs8 -topk8 -inform PEM -outform DER -in developer_key.pem -out developer_key.der -nocrypt
    ```
 
-   The files go into `watch-face-app\ready`. Without `-Key`, the script looks for `Tools\Garmin-developer-key\developer_key.der` in your user folder.
-4. Plug the watch in and run `watch-face-app\tools\install.ps1`, or copy the file yourself as described in [Get it](#get-it).
+4. **Build:**
 
-Both scripts cover the Venu 3, Venu 3S, Forerunner 265 and Forerunner 265S. For another supported watch, add it to `$watches` in `build.ps1`, and to `$map` in `install.ps1` if you want to install with the script.
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File watch-face-app\tools\build.ps1 -Key C:\path\to\developer_key.der
+   ```
+
+   The files go into `watch-face-app\ready`. Without `-Key`, the script looks for `Tools\Garmin-developer-key\developer_key.der` in your user folder. Windows often blocks scripts, and `-ExecutionPolicy Bypass` allows this one run.
+5. **Install.** Plug the watch in and run the command below, or copy the file yourself as described in [Get it](#get-it).
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File watch-face-app\tools\install.ps1
+   ```
+
+To build for a different set of watches, change `$watches` in `build.ps1`. If a watch in that list isn't downloaded, its line says FAILED and the others still build. To install on a new one with the script, add it to `$map` in `install.ps1` too.
 
 ### Project layout
 
