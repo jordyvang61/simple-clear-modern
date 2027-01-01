@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (not released yet)
+## 2.0.0 (January 2027)
 
 - New name: Simple Clear Modern. It was called Clear Face.
 - Works on 72 Garmin watch entries instead of 4, including solar and rectangular screens.

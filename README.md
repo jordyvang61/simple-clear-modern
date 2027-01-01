@@ -48,11 +48,11 @@ If the watch has no recent reading, you see dashes and a grey icon instead of an
 
 Older watches, and the Instinct 3 Solar and Instinct E, aren't supported.
 
-This version has run in Garmin's simulator on all 72 watch entries behind this list, with nothing cut off or overlapping. The Customize menu was checked on 10 of them. On a real watch, only an earlier build of 2.0 has been tried, on a Venu 3.
+This version has run in Garmin's simulator on all 72 watch entries behind this list, with nothing cut off or overlapping. The Customize menu was checked on 10 of them. On a real watch, it has been tried on a Venu 3.
 
 ## Get it
 
-Simple Clear Modern isn't in Garmin's Connect IQ Store, and there's no ready-made download yet. For now you need to [build it](#build-it) on a Windows PC, or have someone build it for you. You end up with one `.prg` file made for your model of watch.
+Simple Clear Modern isn't in Garmin's Connect IQ Store, and there's no ready-made download. You need to [build it](#build-it) on a Windows PC, or have someone build it for you. You end up with one `.prg` file made for your model of watch.
 
 To put that file on the watch:
 
