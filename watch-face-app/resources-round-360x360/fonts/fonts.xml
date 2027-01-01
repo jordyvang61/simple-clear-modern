@@ -1,0 +1,8 @@
+<fonts>
+  <font id="time" filename="time.fnt" antialias="true"/>
+  <font id="ampm" filename="ampm.fnt" antialias="true"/>
+  <font id="day" filename="day.fnt" antialias="true"/>
+  <font id="top" filename="top.fnt" antialias="true"/>
+  <font id="large" filename="large.fnt" antialias="true"/>
+  <font id="small" filename="small.fnt" antialias="true"/>
+</fonts>

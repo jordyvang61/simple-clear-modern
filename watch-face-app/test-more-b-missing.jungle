@@ -1,0 +1,16 @@
+project.manifest = manifest.xml
+project.typecheck = 2
+project.optimization = 2
+base.sourcePath = source;scenes/more-b-missing
+# Garmin does not list recovery time for these watches.
+base.excludeAnnotations = noRecovery
+approachs50.excludeAnnotations = recovery
+d2airx10.excludeAnnotations = recovery
+venu3.excludeAnnotations = recovery
+venu3s.excludeAnnotations = recovery
+vivoactive5.excludeAnnotations = recovery
+venu2.excludeAnnotations = recovery
+venu2plus.excludeAnnotations = recovery
+venu2s.excludeAnnotations = recovery
+venusq2.excludeAnnotations = recovery
+venusq2m.excludeAnnotations = recovery

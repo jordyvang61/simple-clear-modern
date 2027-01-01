@@ -1,0 +1,21 @@
+# Built files
+*.prg
+*.iq
+*.debug.xml
+watch-face-app/ready/
+watch-face-app/bin/
+
+# Developer keys: never commit these
+*.der
+*.pem
+
+# Tools
+node_modules/
+package.json
+package-lock.json
+__pycache__/
+.claude/
+
+# System files
+.DS_Store
+Thumbs.db
